@@ -6,7 +6,47 @@
     <title>Document</title>
 </head>
 <body>
+    <button id="rock">Rock</button>
+    <button id="paper">Paper</button>
+    <button id="scissors">Scissors</button>
+
     
+        
+    </script>
+
+    <div id="score">Computer: 0 | You: 0</div>
+
+    <script>
+        function updateScore() {
+            const scoreDiv = document.getElementById('score');
+            scoreDiv.textContent = `Computer: ${computerScore} | You: ${humanScore}`;
+            if (computerScore + humanScore >= 5) {
+                if (computerScore > humanScore) {
+                    alert("Computer won");
+                } else {
+                    alert("Human won");
+                }
+            }
+
+        }
+
+        document.getElementById('rock').addEventListener('click', () => {
+            const result = playRound('rock');
+            console.log(result);
+            updateScore();
+        });
+        document.getElementById('paper').addEventListener('click', () => {
+            const result = playRound('paper');
+            console.log(result);
+            updateScore();
+        });
+        document.getElementById('scissors').addEventListener('click', () => {
+            const result = playRound('scissors');
+            console.log(result);
+            updateScore();
+        });
+    </script>
+   
 </body>
 
 <script>
@@ -24,19 +64,21 @@
     }
     return hChoice.toLowerCase();    
    }
+
    
    function getComputerChoice () {
     let choices = ['rock', 'paper', 'scissors'];
     let cChoice = choices[Math.floor(Math.random() * choices.length)];
     return cChoice;
    }
-    let cChoice = getComputerChoice();
-    console.log("Computer Choice: " + cChoice);
 
     let humanScore = 0;
     let computerScore = 0;
 
-    function playRound (hChoice, cChoice) {
+    function playRound (hChoice) {
+        let cChoice = getComputerChoice();
+        console.log("Computer Choice: " + cChoice);
+
         if (hChoice === cChoice) {
             return "it's a tie!";
         }
@@ -52,17 +94,10 @@
             return "Computer wins this round!";
         }
     }
+
+
     
-    for (let i=0; i<5; i++) 
-    {
-        let hChoice = getHumanChoice();
-        console.log("Human Choice round " + i + ": " + hChoice);
-        cChoice = getComputerChoice();
-        console.log("Computer Choice round " + i + ": " + cChoice);
-        let result = playRound(hChoice, cChoice);
-        console.log(`Round ${i} result: ${result}`);
-        console.log("Scores - Human: " + humanScore + " Computer: " + computerScore);
-    }
+   
 
     if (humanScore > computerScore) {
         console.log("You are the overall winner!");
