@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+
+<script>
+function sum3Evens(arr) {
+    let evenArr = arr.filter(num => num % 2 === 0);
+    console.log("Even Numbers: " + evenArr);
+    let threeEvenArr = evenArr.map(num => num * 3);
+    console.log("Tripled Even Numbers: " + threeEvenArr);
+    let sum = threeEvenArr.reduce((acc, curr) => acc + curr);
+    return sum;
+}
+
+testArr = [1, 2, 3, 4, 5, 6];
+sum3Evens(testArr);
+console.log("Sum of Tripled Evens: " + sum3Evens(testArr));
+
+</script>
