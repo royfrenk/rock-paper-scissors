@@ -53,16 +53,7 @@
         }
     }
     
-    for (let i=0; i<5; i++) 
-    {
-        let hChoice = getHumanChoice();
-        console.log("Human Choice round " + i + ": " + hChoice);
-        cChoice = getComputerChoice();
-        console.log("Computer Choice round " + i + ": " + cChoice);
-        let result = playRound(hChoice, cChoice);
-        console.log(`Round ${i} result: ${result}`);
-        console.log("Scores - Human: " + humanScore + " Computer: " + computerScore);
-    }
+  
 
     if (humanScore > computerScore) {
         console.log("You are the overall winner!");
